@@ -1,7 +1,22 @@
 # Project Bootstrap
 
-A single instruction file, [`PROJECT-BOOTSTRAP.md`](PROJECT-BOOTSTRAP.md). Give it to any AI coding
-agent and describe what you want to build.
+**Turn an idea into a well-structured project that any AI coding agent can build on.**
+
+AI agents write code fast, but most projects start messy. The idea is vague. There's no clear scope
+and no product spec. The rules for the AI live in one tool's format, and the backlog only exists
+in someone's head. The result is rework, scope creep, and agents that guess.
+
+Project Bootstrap is one instruction file, [`PROJECT-BOOTSTRAP.md`](PROJECT-BOOTSTRAP.md). Give it to
+your AI agent, describe what you want to build in plain words, and it sets up the foundation with you:
+
+- **A sharper idea:** it challenges and improves your idea before anything is built.
+- **A clear plan:** a product spec, an MVP scope and a ready-to-work backlog.
+- **AI-ready from day one:** rules, skills and quality checks that keep agents consistent and safe.
+- **Works with any AI coding agent:** Claude Code, Codex, Cursor, GitHub Copilot, Antigravity and
+  others. It uses open formats, so you can switch tools at any time.
+- **You stay in control:** nothing is pushed, published, billed or merged without your approval.
+
+It works for new projects and existing ones:
 
 - **New project:**
   1. It shapes the idea first: a one-screen brief with alternatives, the angle, 3–5 suggestions,
@@ -51,29 +66,3 @@ your approval, you also get:
 - any repo settings changes you picked, each verified
 - backlog issues for the remaining gaps
 - a "Changed outside the repo" list, with how to undo each item
-
-## Works on any AI coding platform
-
-Design rule: **write everything once, in open formats, and give each tool a thin adapter.**
-
-| Content | Canonical home | Adapters (only for the tools you use) |
-| --- | --- | --- |
-| Rules | `AGENTS.md` | `CLAUDE.md` with `@AGENTS.md` (Claude Code), an optional `GEMINI.md` (Gemini CLI) or `.github/copilot-instructions.md` pointer |
-| Skills | `.agents/skills/<name>/SKILL.md` (Agent Skills format) | Symlinked mirrors, such as `.claude/skills` |
-| Agent roles | A skill (`review-change`, `verify-manually`, …) | Thin subagent wrappers: `.claude/agents/`, `.codex/agents/*.toml`, `.github/agents/` (Cursor reuses `.claude/agents/`) |
-| Safety | GitHub branch rules and required checks, which bind every tool | Each tool's own permission settings, never loosened |
-
-Targets: Claude Code, Codex, Cursor, GitHub Copilot, Antigravity, Gemini CLI, and anything else that
-reads `AGENTS.md` or Agent Skills. Where the agent you're running lacks a capability (a question UI,
-subagents, a browser, MCP), the file says what to fall back to (§1.1).
-
-These paths were checked against each tool's docs in November 2026. They change: Antigravity moved
-from `.agent/` to `.agents/`. So the bootstrap tells the agent to re-check them before generating
-adapters. Update the §5.3 table when a tool changes.
-
-## Changing the bootstrap
-
-Edit `PROJECT-BOOTSTRAP.md` directly. After a change:
-- check the code fences balance (an even count of each fence type)
-- check that no single project's details have leaked into the generic text
-- try it on a sample idea in an empty folder (ask for a dry run to skip integrations)
